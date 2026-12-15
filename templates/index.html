@@ -1,0 +1,135 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow — Todo Application</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        TaskFlow
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+
+      <nav class="nav-menu" id="navMenu">
+        <ul class="nav-links">
+          <li><a href="#" class="active">All Tasks</a></li>
+          <li><a href="#">Today</a></li>
+          <li><a href="#">Upcoming</a></li>
+          <li><a href="#">Completed</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="container">
+    <section class="todo-header">
+      <div>
+        <h1>My Tasks</h1>
+        <p class="subtitle">Organize your daily priorities and track progress.</p>
+      </div>
+      <div class="stats-badge">
+        <span>3 Pending</span> • <span>1 Completed</span>
+      </div>
+    </section>
+
+    <!-- Static Input Form (Ready for JS/Backend binding) -->
+    <form class="task-form" id="taskForm" action="#" method="POST">
+      <input 
+        type="text" 
+        name="title" 
+        id="taskInput" 
+        placeholder="What needs to be done?" 
+        required
+      >
+      <select name="priority" id="prioritySelect" aria-label="Task Priority">
+        <option value="low">Low</option>
+        <option value="medium" selected>Medium</option>
+        <option value="high">High</option>
+      </select>
+      <button type="submit" class="btn-primary">Add Task</button>
+    </form>
+
+    <!-- Filter Controls -->
+    <div class="filter-bar">
+      <button type="button" class="filter-btn active" data-filter="all">All</button>
+      <button type="button" class="filter-btn" data-filter="pending">Pending</button>
+      <button type="button" class="filter-btn" data-filter="completed">Completed</button>
+    </div>
+
+    <!-- Static Task List -->
+    <ul class="task-list" id="taskList">
+      <!-- Item 1: High Priority -->
+      <li class="task-item">
+        <div class="task-left">
+          <input type="checkbox" id="task-1" class="task-checkbox">
+          <label for="task-1" class="task-title">Finalize database schema for project</label>
+        </div>
+        <div class="task-right">
+          <span class="badge priority-high">High</span>
+          <span class="due-date">Today</span>
+          <button type="button" class="btn-icon btn-edit" aria-label="Edit task">Edit</button>
+          <button type="button" class="btn-icon btn-delete" aria-label="Delete task">Delete</button>
+        </div>
+      </li>
+
+      <!-- Item 2: Medium Priority -->
+      <li class="task-item">
+        <div class="task-left">
+          <input type="checkbox" id="task-2" class="task-checkbox">
+          <label for="task-2" class="task-title">Record tutorial walkthrough for frontend layout</label>
+        </div>
+        <div class="task-right">
+          <span class="badge priority-medium">Medium</span>
+          <span class="due-date">Tomorrow</span>
+          <button type="button" class="btn-icon btn-edit" aria-label="Edit task">Edit</button>
+          <button type="button" class="btn-icon btn-delete" aria-label="Delete task">Delete</button>
+        </div>
+      </li>
+
+      <!-- Item 3: Low Priority -->
+      <li class="task-item">
+        <div class="task-left">
+          <input type="checkbox" id="task-3" class="task-checkbox">
+          <label for="task-3" class="task-title">Review pull requests and update README</label>
+        </div>
+        <div class="task-right">
+          <span class="badge priority-low">Low</span>
+          <span class="due-date">Dec 18</span>
+          <button type="button" class="btn-icon btn-edit" aria-label="Edit task">Edit</button>
+          <button type="button" class="btn-icon btn-delete" aria-label="Delete task">Delete</button>
+        </div>
+      </li>
+
+      <!-- Item 4: Completed State -->
+      <li class="task-item completed">
+        <div class="task-left">
+          <input type="checkbox" id="task-4" class="task-checkbox" checked>
+          <label for="task-4" class="task-title">Set up project repository and initial boilerplate</label>
+        </div>
+        <div class="task-right">
+          <span class="badge priority-medium">Medium</span>
+          <span class="due-date">Done</span>
+          <button type="button" class="btn-icon btn-edit" aria-label="Edit task">Edit</button>
+          <button type="button" class="btn-icon btn-delete" aria-label="Delete task">Delete</button>
+        </div>
+      </li>
+    </ul>
+  </main>
+
+  <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>
